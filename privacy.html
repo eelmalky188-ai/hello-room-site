@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سياسة الخصوصية — هالو روم</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1E60B4;--bg:#F4F7FB;--text:#1E293B;--text2:#64748B;--border:#E7EDF5}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;color:var(--text);line-height:1.9;
+ background:radial-gradient(800px 460px at 12% -10%, rgba(46,123,219,.16), transparent 62%),var(--bg)}
+.wrap{max-width:760px;margin:0 auto;padding:28px 20px 70px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#2E7BDB,#164A8F);display:grid;place-items:center}
+.logo svg{width:24px;height:24px}
+.brand{font-size:17px;font-weight:800}
+.brand span{display:block;font-size:11px;color:var(--text2);font-weight:600}
+h1{font-size:27px;margin:0 0 6px}
+.updated{font-size:12.5px;color:var(--text2);margin-bottom:22px}
+.card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:20px 22px;box-shadow:0 14px 34px rgba(20,55,110,.08);margin-bottom:16px}
+h2{font-size:16.5px;margin:0 0 8px}
+h3{font-size:14px;margin:16px 0 4px}
+p,li{font-size:13.8px;color:#334155}
+p{margin:0 0 10px}
+ul{margin:6px 0 10px;padding-inline-start:20px}
+li{margin-bottom:5px}
+.tag{display:inline-block;font-size:11px;font-weight:800;color:var(--blue);background:rgba(30,96,180,.10);border:1px solid rgba(30,96,180,.25);border-radius:9px;padding:2px 9px;margin-inline-start:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0 4px}
+th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--text2);font-weight:700;font-size:12px}
+footer{font-size:12px;color:var(--text2);text-align:center;margin-top:24px}
+a{color:var(--blue)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 24 24" fill="white"><path d="M12 3 2 12h3.2v9h6V15h1.6v6h6v-9H22z"/></svg></div>
+    <div class="brand">هالو روم <span>Hello Room</span></div>
+  </header>
+
+  <h1>سياسة الخصوصية</h1>
+  <div class="updated">آخر تحديث: 24 ديسمبر 2026</div>
+
+  <div class="card">
+    <h2>باختصار</h2>
+    <p>هالو روم تطبيق لتقسيم باقة إنترنت البيت. التطبيق بيجمع البيانات اللازمة للحساب والمزامنة بس: مين في الغرفة، وكل جهاز استهلك كام. <strong>مش بيجمع سجل التصفح، ولا أسماء التطبيقات اللي بتفتحها، ولا موقعك، ولا جهات الاتصال.</strong> ومفيش بيع أو مشاركة للبيانات مع أي جهة إعلانية.</p>
+  </div>
+
+  <div class="card">
+    <h2>البيانات اللي بيجمعها التطبيق فعلًا</h2>
+    <table>
+      <tr><th>البيان</th><th>ليه بناخده</th></tr>
+      <tr><td>إيميل الحساب وكلمة السر (أو إيميل حساب جوجل واسمه لو دخلت بجوجل)</td><td>عشان تسجيل دخول المدير وحماية الغرفة</td></tr>
+      <tr><td>اسم الشخص واسم الجهاز (اللي بتكتبهم بنفسك)</td><td>عشان تعرف مين صاحب كل جهاز في القائمة</td></tr>
+      <tr><td>أرقام الاستهلاك (تنزيل / رفع / النهارده / بالجيجا) ووقت آخر ظهور للجهاز</td><td>ده أساس عمل التطبيق: حساب الحصة والقطع عند الحد</td></tr>
+      <tr><td>اسم شبكة الواي فاي بتاعة البيت (SSID)</td><td>عشان العدّ يشتغل على شبكة البيت بس، مش على بيانات الموبايل</td></tr>
+      <tr><td>بيانات الجهاز داخل الغرفة: اسمه، حالته (معتمد/منتظر/مقطوع)، وإصدار إعداداته</td><td>عشان المدير يوافق على الأجهزة ويقطع ويرجّع</td></tr>
+      <tr><td>توكن إشعارات Firebase</td><td>عشان الأوامر والتنبيهات توصل للجهاز فورًا</td></tr>
+      <tr><td>رمز الغرفة وكود الدعوة</td><td>عشان الانضمام لغرفة بالرمز أو الـQR</td></tr>
+    </table>
+    <h3>اللي التطبيق مش بيجمعه</h3>
+    <ul>
+      <li>سجل التصفح أو الروابط اللي بتفتحها.</li>
+      <li>أسماء التطبيقات أو وقت استخدامها (الميزة الاختيارية دي بتتحسب على الجهاز نفسه ومش بتتبعت).</li>
+      <li>الموقع الجغرافي. إذن الموقع مطلوب من أندرويد لقراءة اسم شبكة الواي فاي، وبيستخدم على الجهاز بس.</li>
+      <li>جهات الاتصال، الصور، الملفات، الرسائل، الكاميرا (الكاميرا بتفتح لمسح QR بس).</li>
+      <li>أي بيانات دفع أو بطاقات.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>مين يقدر يشوف البيانات</h2>
+    <p>مدير الغرفة (صاحب الحساب اللي عمل الغرفة) بيشوف بيانات الأجهزة والأعضاء داخل غرفته بس: الأسماء، الاستهلاك، حالة القطع. العضو بيشوف بيانات جهازه هو فقط.</p>
+    <p>مفيش أي مدير بيشوف غرفة تانية، ومفيش مستخدم عادي بيشوف بيانات غيره.</p>
+  </div>
+
+  <div class="card">
+    <h2>فين بتتخزن البيانات</h2>
+    <p>البيانات بتتخزن على <strong>Supabase</strong> (قاعدة بيانات مستضافة) وبتتنقل عبر اتصال مشفّر HTTPS. الإشعارات بتمر عبر <strong>Firebase Cloud Messaging</strong> من جوجل. مفيش سيرفر خاص بينا بيحتفظ بنسخة من بياناتك.</p>
+    <p>بنحتفظ بالبيانات طول ما الحساب موجود. لو مسحت حسابك، بياناتك وبيانات الأجهزة المرتبطة بيه بتتشال.</p>
+  </div>
+
+  <div class="card">
+    <h2>مشاركة البيانات</h2>
+    <p>مفيش بيع أو تأجير أو مشاركة لبياناتك مع أي جهة إعلانية. الاستثناءات الوحيدة:</p>
+    <ul>
+      <li>مقدّمي الخدمة اللي التطبيق بيشتغل عليهم (Supabase للتخزين، Google للإشعارات وتسجيل الدخول) — بالقدر اللازم لتشغيل الخدمة بس.</li>
+      <li>لو القانون ألزمنا نكشف بيانات، بنكشف الحد الأدنى المطلوب قانونًا.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>حقوقك</h2>
+    <ul>
+      <li><strong>تشوف وتعدّل:</strong> أسماء الأشخاص والأجهزة والحصص بتتعدل من داخل التطبيق.</li>
+      <li><strong>تمسح:</strong> تقدر تطلب حذف حسابك وكل بياناته (الإيميل، بيانات الأجهزة، الاستهلاك) بمراسلتنا، وبيتم التنفيذ خلال 30 يوم.</li>
+      <li><strong>تطلع من غرفة:</strong> أي عضو يقدر يخرج من الغرفة، وساعتها بيانات جهازه بتتشال من الغرفة.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>الأطفال والعيلة</h2>
+    <p>التطبيق بيتستخدم في البيت من المسؤول عن الشبكة، وممكن يتابع هواتف أفراد العيلة بموافقتهم. التطبيق مش موجّه للأطفال تحت 13 سنة، ومش بيجمع بيانات عن نشاطهم أو محتوى استخدامهم.</p>
+  </div>
+
+  <div class="card">
+    <h2>أمان البيانات</h2>
+    <p>الدخول بكلمة سر أو بحساب جوجل، والاتصال مشفّر، والصلاحيات محدودة لكل عضو في الغرفة (مفيش عضو يقدر يعدّل بيانات غيره أو يستعرض غرفة مش بتاعته).</p>
+  </div>
+
+  <div class="card">
+    <h2>تغييرات على السياسة</h2>
+    <p>لو السياسة اتغيرت، بنحدّث تاريخ آخر تعديل فوق، ولو التغيير جوهري بنبلّغك جوه التطبيق.</p>
+  </div>
+
+  <div class="card">
+    <h2>التواصل</h2>
+    <p>لأي سؤال عن الخصوصية أو لطلب حذف بيانات: <a href="mailto:eelmalky188@gmail.com">eelmalky188@gmail.com</a></p>
+    <p>المطوّر: محمد عبد القادر المالكي — هالو روم (Hello Room).</p>
+  </div>
+
+  <footer>هالو روم · <a href="index.html">الصفحة الرئيسية</a></footer>
+</div>
+</body>
+</html>
