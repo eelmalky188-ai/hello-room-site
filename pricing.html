@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأسعار — هالو روم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1E60B4;--blue-l:#2E7BDB;--blue-d:#164A8F;--bg:#F4F7FB;--text:#1E293B;--text2:#64748B;--border:#E7EDF5}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;color:var(--text);background:
+ radial-gradient(900px 500px at 15% -10%, rgba(46,123,219,.18), transparent 62%),
+ radial-gradient(700px 420px at 105% 10%, rgba(22,74,143,.14), transparent 60%),var(--bg);
+ line-height:1.9}
+.wrap{max-width:760px;margin:0 auto;padding:28px 20px 60px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:30px}
+.logo{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,#2E7BDB,#164A8F);display:grid;place-items:center;box-shadow:0 8px 20px rgba(30,96,180,.3)}
+.logo svg{width:26px;height:26px}
+.brand{font-size:19px;font-weight:800}
+.brand span{display:block;font-size:11.5px;color:var(--text2);font-weight:600}
+h1{font-size:28px;line-height:1.4;margin:0 0 8px;letter-spacing:-.3px}
+.sub{font-size:13px;color:var(--text2);margin:0 0 24px}
+h2{font-size:17px;margin:26px 0 8px}
+p,li{font-size:14px;color:#243247}
+ul{padding-inline-start:20px}
+.card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:20px;box-shadow:0 14px 34px rgba(20,55,110,.08);margin-bottom:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--border);text-align:right}
+th{color:var(--text2);font-weight:700;font-size:13px}
+.price{font-weight:800;color:var(--blue)}
+footer{margin-top:30px;font-size:12px;color:var(--text2);text-align:center}
+footer a{color:var(--blue);text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1E60B4"/><path d="M32 16 14 31h5v17h9V37h8v11h9V31h5z" fill="white"/></svg></div>
+    <div class="brand">هالو روم<span>تقسيم باقة الإنترنت على هواتف البيت</span></div>
+  </header>
+
+  <h1>الأسعار</h1>
+  <p class="sub">كل الأسعار بالجنيه المصري، والاشتراك شهري. الخدمة مقدَّمة من محمد عبد القادر السيد أحمد (مالك هالو روم).</p>
+
+  <div class="card">
+    <h2>الباقات</h2>
+    <table>
+      <thead><tr><th>الباقة</th><th>عدد الأجهزة</th><th>السعر شهريًا</th></tr></thead>
+      <tbody>
+        <tr><td>أساسي</td><td>2 أجهزة + جهاز الأدمن</td><td class="price">95 جنيه</td></tr>
+        <tr><td>عائلي</td><td>4 أجهزة + جهاز الأدمن</td><td class="price">170 جنيه</td></tr>
+        <tr><td>برو</td><td>6 أجهزة + جهاز الأدمن</td><td class="price">240 جنيه</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:13px;color:var(--text2);margin:12px 0 0">عدد الأجهزة في الباقة لا يشمل جهاز مدير البيت (الأدمن)، وبيتضاف له جهاز واحد زيادة دايمًا.</p>
+  </div>
+
+  <div class="card">
+    <h2>التجربة المجانية</h2>
+    <p>كل بيت جديد بياخد <strong>30 يوم تجربة مجانية كاملة</strong> بكل مميزات البرنامج (العدّ، الحصص، القطع التلقائي، التحكم). بعد انتهاء التجربة الاشتراك بيتجدد شهريًا من يوم الدفع.</p>
+    <p>في آخر 5 أيام من الشهر بيتبعت تذكير بالدفع 3 مرات في اليوم، وبعد انتهاء الشهر فيه <strong>3 أيام سماح</strong>، وبعدها بتتوقف خدمات البرنامج لحد ما يتم التجديد.</p>
+  </div>
+
+  <div class="card">
+    <h2>الدفع</h2>
+    <p>الدفع حاليًا عن طريق <strong>فودافون كاش / إنستاباي</strong> على رقم الخدمة <strong>01069467717</strong>، مع كتابة الرقم المرجعي للبيت (مثال HR-46D7) في ملاحظات التحويل، وبعد التحقق من التحويل بيتم تفعيل الاشتراك أو إضافة المبلغ لرصيد البيت.</p>
+    <p>الأسعار والرقم قابلين للتعديل من إدارة الخدمة، والسعر الساري هو المعروض داخل التطبيق وقت الدفع.</p>
+  </div>
+
+  <div class="card">
+    <h2>الاستخدام العادل</h2>
+    <p>الخدمة للاستخدام المنزلي على أجهزة البيت المسجّلة. البيت الواحد له حد أقصى للأجهزة حسب الباقة، وكل جهاز بيتسجل من التطبيق.</p>
+  </div>
+  <footer>
+    هالو روم · <a href="pricing.html">الأسعار</a> · <a href="terms.html">الشروط والأحكام</a> · <a href="refund.html">الاسترجاع والإلغاء</a> · <a href="privacy.html">سياسة الخصوصية</a> · للتواصل: <a href="mailto:eelmalky188@gmail.com">eelmalky188@gmail.com</a>
+  </footer>
+</div>
+</body>
+</html>
