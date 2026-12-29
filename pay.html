@@ -95,6 +95,7 @@ async function check(){
  const p=$("phone").value.replace(/\D/g,"");
  if(p.length!==11||!p.startsWith("01")){showMsg("اكتب رقم فودافون كاش كامل (11 رقم يبدأ بـ 01).");return;}
  clearMsg();$("checkBtn").disabled=true;$("checkBtn").innerHTML='<span class="spin"></span> بنتحقق من التحويل...';
+ try{await rpc("pay_order_attach_phone",{p_code:ref,p_phone:p});}catch(e){}
  showMsg("بندور على التحويل... سيب الصفحة مفتوحة.","info");
  let tries=0;
  const tick=async()=>{tries++;
