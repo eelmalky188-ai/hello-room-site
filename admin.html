@@ -1,0 +1,116 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>هالو روم — التحويلات</title>
+<style>
+:root{--blue:#2f6bff;--ink:#0f172a;--mut:#7b8aa5;--ok:#0f9d58;--warn:#b45309;--bad:#b91c1c;--bg:#eef2f7}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans Arabic','Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+header{background:#0f1c3f;color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px}
+.logo{width:32px;height:32px;border-radius:10px;background:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:900}
+.ttl{font-weight:800}
+.hs{margin-inline-start:auto;font-size:12px;background:rgba(255,255,255,.12);padding:6px 12px;border-radius:20px;display:flex;align-items:center;gap:7px}
+.dot{width:8px;height:8px;border-radius:50%;background:#22c55e}
+.dot.off{background:#ef4444}
+main{padding:18px;max-width:1200px;margin:0 auto}
+.kpis{display:flex;gap:12px;flex-wrap:wrap}
+.kpi{flex:1;min-width:170px;background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 6px 18px rgba(15,23,42,.05)}
+.kpi .l{font-size:11.5px;color:var(--mut)}.kpi .v{font-size:23px;font-weight:900;margin-top:4px}
+.kpi .d{font-size:10.5px;margin-top:3px;color:var(--mut)}
+.card{background:#fff;border-radius:18px;margin-top:16px;box-shadow:0 6px 18px rgba(15,23,42,.05);overflow:hidden}
+.bar{padding:13px 16px;border-bottom:1px solid #eef2f7;display:flex;gap:8px;align-items:center;font-size:12px;font-weight:700}
+.chip{padding:6px 11px;border-radius:20px;background:#f1f5fb;color:#475569;font-size:11px;font-weight:700;cursor:pointer}
+.chip.on{background:#eaf0ff;color:var(--blue)}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:right;padding:10px 14px;color:#8794ab;font-size:11px;background:#fafbfe}
+td{padding:11px 14px;border-top:1px solid #f2f5fa}
+.pill{font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:20px}
+.p-ok{background:#e8f7ee;color:var(--ok)}.p-w{background:#fef3c7;color:var(--warn)}.p-b{background:#fee2e2;color:var(--bad)}.p-g{background:#f1f5f9;color:#64748b}
+.mono{font-family:ui-monospace,monospace;direction:ltr;display:inline-block}
+.btn{border:0;border-radius:9px;padding:6px 10px;font-size:11px;font-weight:800;cursor:pointer;font-family:inherit}
+.b-ok{background:var(--ok);color:#fff}.b-no{background:#fff;border:1.5px solid #fca5a5;color:var(--bad)}
+.login{max-width:380px;margin:60px auto;background:#fff;border-radius:20px;padding:24px;box-shadow:0 10px 30px rgba(15,23,42,.08)}
+.login h2{font-size:18px;margin-bottom:6px}
+.login p{font-size:12px;color:var(--mut);margin-bottom:16px}
+input{width:100%;border:1.6px solid #dbe3ef;border-radius:12px;padding:12px;font-size:14px;margin-bottom:10px;font-family:inherit}
+button.main{width:100%;background:var(--blue);color:#fff;border:0;border-radius:12px;padding:13px;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit}
+.err{color:var(--bad);font-size:12px;margin-top:8px}
+.hide{display:none}
+</style></head><body>
+<header><div class="logo">H</div><div class="ttl">هالو روم — التحويلات</div>
+<div class="hs" id="health"><span class="dot" id="dot"></span><span id="healthTxt">جارٍ التحقق…</span></div></header>
+<main>
+<div class="login" id="login">
+  <h2>دخول لوحة التحويلات</h2>
+  <p>بنفس إيميل وباسورد حسابك في هالو روم.</p>
+  <input id="email" type="email" placeholder="الإيميل" value="eelmalky188@gmail.com">
+  <input id="pass" type="password" placeholder="الباسورد">
+  <button class="main" id="loginBtn">دخول</button>
+  <div class="err" id="loginErr"></div>
+</div>
+<div id="app" class="hide">
+  <div class="kpis">
+    <div class="kpi"><div class="l">الخدمة</div><div class="v" id="kService">—</div><div class="d" id="kLast">—</div></div>
+    <div class="kpi"><div class="l">محصّل النهاردة</div><div class="v" id="kToday">—</div><div class="d">تحويلات اتطابقت</div></div>
+    <div class="kpi"><div class="l">مستنية مراجعة</div><div class="v" id="kSusp" style="color:#b45309">—</div><div class="d">رصيد مش مطابق أو مفيش طلب</div></div>
+    <div class="kpi"><div class="l">رصيد الخط</div><div class="v" id="kBal">—</div><div class="d" id="kBalAt">—</div></div>
+  </div>
+  <div class="card">
+    <div class="bar"><span class="chip on" data-f="all">الكل</span><span class="chip" data-f="suspicious">مراجعة</span><span class="chip" data-f="new">مفيش طلب</span><span class="chip" data-f="used">مدفوع</span>
+      <span style="margin-inline-start:auto"><button class="btn b-no" id="reload">تحديث</button></span></div>
+    <table><thead><tr><th>الوقت</th><th>من رقم</th><th>المبلغ</th><th>الطلب</th><th>الرصيد</th><th>الحالة</th><th>إجراء</th></tr></thead>
+    <tbody id="rows"></tbody></table>
+  </div>
+</div>
+</main>
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+const SB="https://odevgisxngsbmmaekxgt.supabase.co";
+const KEY="sb_publishable_BJr8H37bZc4XpYun1rZfxw_Micf-D0M";
+const sb=createClient(SB,KEY);
+const $=id=>document.getElementById(id);
+let filter="all", all=[];
+async function boot(){ const {data:{session}}=await sb.auth.getSession(); if(session) show(); else $("login").classList.remove("hide"); }
+async function show(){ $("login").classList.add("hide"); $("app").classList.remove("hide"); await load(); setInterval(load, 20000); }
+async function load(){
+  try{
+    const {data:ov,error:e1}=await sb.rpc("pay_admin_overview");
+    if(e1||!ov||ov.ok===false){ $("healthTxt").textContent="مش قادر أقرأ الحالة"; return; }
+    const up=!!ov.service_up;
+    $("dot").className="dot"+(up?"":" off");
+    $("healthTxt").textContent=up?"الخدمة شغالة":"الخدمة واقفة";
+    $("kService").textContent=up?"شغالة ✓":"واقفة";
+    $("kService").style.color=up?"var(--ok)":"var(--bad)";
+    $("kLast").textContent=ov.last_seen_at?("آخر إشارة: "+ago(ov.last_seen_at)):"مفيش جهاز متصل";
+    $("kToday").textContent=(ov.collected_today||0)+" ج.م";
+    $("kSusp").textContent=ov.suspicious_count||0;
+    const line=(ov.lines&&ov.lines[0])||null;
+    $("kBal").textContent=line&&line.balance!=null?line.balance+" ج.م":"—";
+    $("kBalAt").textContent=line&&line.balance_at?("آخر تحديث "+ago(line.balance_at)):"";
+    const {data:tr,error:e2}=await sb.rpc("pay_admin_transfers",{p_limit:100});
+    if(!e2&&tr&&tr.ok){ all=tr.transfers||[]; render(); }
+  }catch(e){ $("healthTxt").textContent="خطأ في الاتصال"; }
+}
+function ago(ts){ const s=Math.floor((Date.now()-new Date(ts).getTime())/1000); if(s<60)return "قبل "+s+" ثانية"; const m=Math.floor(s/60); if(m<60)return "قبل "+m+" دقيقة"; return "قبل "+Math.floor(m/60)+" ساعة"; }
+function pill(t){ if(t.status==="used")return '<span class="pill p-ok">مدفوع</span>'; if(t.status==="suspicious")return '<span class="pill p-w">مراجعة</span>'; if(t.status==="rejected")return '<span class="pill p-b">مرفوض</span>'; return '<span class="pill p-g">مفيش طلب</span>'; }
+function render(){
+  const list=all.filter(t=>filter==="all"||t.status===filter);
+  $("rows").innerHTML=list.length?list.map(t=>`<tr>
+    <td>${new Date(t.received_at).toLocaleString("ar-EG",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit"})}</td>
+    <td class="mono">${t.sender_phone||"—"}</td><td><b>${t.amount}</b></td><td class="mono">${t.order_code||"—"}</td>
+    <td>${t.balance_after!=null?t.balance_after:"—"}</td><td>${pill(t)}</td>
+    <td>${t.status==="used"?"—":`<button class="btn b-ok" data-ok="${t.id}">اعتماد</button> <button class="btn b-no" data-no="${t.id}">رفض</button>`}</td></tr>`).join("")
+    :'<tr><td colspan="7" style="text-align:center;color:#94a3b8;padding:24px">مفيش تحويلات</td></tr>';
+}
+$("rows").addEventListener("click", async ev=>{
+  const ok=ev.target.getAttribute("data-ok"), no=ev.target.getAttribute("data-no");
+  if(!ok&&!no) return; ev.target.disabled=true;
+  const {data,error}=await sb.rpc("pay_admin_review",{p_transfer:ok||no,p_action:ok?"approve":"reject",p_room:null});
+  if(error||!data||data.ok===false){ alert("مش عارف أنفّذ: "+((data&&data.error)||(error&&error.message)||"خطأ")); ev.target.disabled=false; return; }
+  await load();
+});
+document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{document.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));c.classList.add("on");filter=c.dataset.f;render();}));
+$("reload").addEventListener("click",load);
+$("loginBtn").addEventListener("click",async()=>{ $("loginErr").textContent="";
+  const {error}=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("pass").value});
+  if(error){ $("loginErr").textContent="الدخول فشل: "+error.message; return; } show(); });
+boot();
+</script></body></html>
