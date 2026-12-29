@@ -1,0 +1,113 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>دفع اشتراك هالو روم</title>
+<style>
+:root{--blue:#1b4bd8;--deep:#10339e;--green:#0f9d58;--amber:#b45309;--red:#b91c1c;--ink:#0f172a;--mut:#64748b}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans Arabic','Segoe UI',Tahoma,sans-serif;background:#eef2f7;color:var(--ink);min-height:100vh;display:flex;justify-content:center}
+.wrap{width:100%;max-width:460px;background:#eef2f7;min-height:100vh}
+.top{background:linear-gradient(160deg,var(--blue),var(--deep));color:#fff;padding:16px 20px 58px;position:relative;overflow:hidden}
+.top:after{content:'';position:absolute;left:-40px;bottom:-60px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.06)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
+.logo{width:34px;height:34px;border-radius:11px;background:#fff;color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:900}
+.secure{margin-inline-start:auto;font-size:11px;background:rgba(255,255,255,.16);padding:5px 10px;border-radius:20px}
+.h1{font-size:14px;opacity:.85;margin-top:24px}
+.amt{font-size:42px;font-weight:900;margin-top:2px;direction:ltr;text-align:right}
+.amt span{font-size:17px;font-weight:700;opacity:.9}
+.body{padding:0 14px 24px;margin-top:-44px}
+.card{background:#fff;border-radius:20px;box-shadow:0 10px 30px rgba(15,23,42,.08);padding:18px}
+.label{font-size:12px;color:var(--mut);font-weight:600}
+.num{display:flex;align-items:center;gap:10px;margin-top:6px}
+.num b{font-size:22px;direction:ltr;letter-spacing:.5px}
+.copy{width:32px;height:32px;border-radius:10px;background:#eef3ff;color:var(--blue);border:0;font-size:14px;cursor:pointer}
+.timer{margin-inline-start:auto;font-size:12px;font-weight:700;color:var(--amber);background:#fef3c7;padding:6px 10px;border-radius:20px;direction:ltr}
+hr{border:0;border-top:1px dashed #e2e8f0;margin:15px 0}
+input{border:1.6px solid #dbe3ef;border-radius:14px;padding:13px 14px;font-size:15px;width:100%;background:#f8fafc;direction:ltr;text-align:right;font-family:inherit}
+input:focus{outline:none;border-color:var(--blue)}
+.hint{font-size:11px;color:#94a3b8;margin-top:7px;line-height:1.6}
+.btn{margin-top:14px;background:var(--blue);color:#fff;border:0;border-radius:14px;padding:15px;width:100%;font-weight:800;font-size:16px;cursor:pointer;font-family:inherit}
+.btn:disabled{opacity:.6}
+.steps{margin-top:13px;background:#f6f8ff;border-radius:16px;padding:14px}
+.step{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}.step:last-child{margin:0}
+.dot{width:24px;height:24px;min-width:24px;border-radius:50%;background:#fff;border:1.5px solid #c7d2fe;color:var(--blue);font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.st{font-size:12.5px;font-weight:700}.sd{font-size:11px;color:#8a94a6;margin-top:1px}
+.foot{text-align:center;font-size:11px;color:#8a94a6;margin-top:12px;line-height:1.7}
+.msg{margin-top:12px;border-radius:12px;padding:11px 12px;font-size:12.5px;line-height:1.7;display:none}
+.msg.err{display:block;background:#fef2f2;color:var(--red);border:1px solid #fecaca}
+.msg.info{display:block;background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe}
+.ok-hero{text-align:center;padding:26px 18px}
+.ok-circle{width:74px;height:74px;border-radius:50%;background:var(--green);color:#fff;font-size:36px;display:flex;align-items:center;justify-content:center;margin:0 auto;box-shadow:0 12px 26px rgba(15,157,88,.3)}
+.ok-title{font-size:19px;font-weight:900;margin-top:14px}
+.ok-amt{font-size:32px;font-weight:900;color:var(--green);direction:ltr;margin-top:2px}
+.hidden{display:none}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:s .8s linear infinite;vertical-align:-2px;margin-inline-end:6px}
+@keyframes s{to{transform:rotate(360deg)}}
+</style></head><body><div class="wrap">
+<div class="top"><div class="brand"><div class="logo">H</div> هالو روم <div class="secure">دفع آمن</div></div>
+<div class="h1" id="subtitle">تفعيل اشتراك البيت</div><div class="amt" id="amount">— <span>ج.م</span></div></div>
+<div class="body">
+<div class="card" id="payCard">
+<div class="label">حوّل المبلغ على رقم فودافون كاش</div>
+<div class="num"><b id="wallet">01069467717</b><button class="copy" id="copyBtn" title="نسخ">⧉</button><div class="timer" id="timer">--:--</div></div>
+<hr>
+<div class="label">رقم فودافون كاش اللي حوّلت منه</div>
+<input id="phone" inputmode="numeric" maxlength="11" placeholder="01012345678" autocomplete="tel">
+<div class="hint">نفس الرقم اللي ظهر في رسالة التحويل. من غيره مفيش مطابقة أوتوماتيك.</div>
+<button class="btn" id="checkBtn">دفعت، تحقق الآن</button>
+<div class="msg" id="msg"></div>
+<div class="steps">
+<div class="step"><div class="dot">1</div><div><div class="st">حوّل المبلغ على الرقم اللي فوق</div><div class="sd">من محفظة فودافون كاش بتاعتك</div></div></div>
+<div class="step"><div class="dot">2</div><div><div class="st">اكتب رقمك واضغط تحقق</div><div class="sd">من غير سكرين شوت ومن غير انتظار</div></div></div>
+<div class="step"><div class="dot">3</div><div><div class="st">الاشتراك يتفعّل لوحده</div><div class="sd">في خلال ثواني من وصول التحويل</div></div></div>
+</div>
+<div class="foot">التحقق بيتم من رسالة التحويل الرسمية<br>رقمك ما بيتحفظش وما بيتعرضش لحد</div>
+</div>
+<div class="card ok-hero hidden" id="okCard">
+<div class="ok-circle">✓</div><div class="ok-title">تم استلام الدفع</div>
+<div class="ok-amt" id="okAmount">—</div><div class="hint" id="okRef" style="margin-top:8px"></div>
+<div class="hint" style="margin-top:14px">الاشتراك اتفعّل على البيت. ارجع للتطبيق وهتلاقي الرصيد اتحدّث.</div>
+</div>
+</div></div>
+<script>
+const SB="https://odevgisxngsbmmaekxgt.supabase.co/rest/v1/rpc/";
+const KEY="sb_publishable_BJr8H37bZc4XpYun1rZfxw_Micf-D0M";
+const ref=new URLSearchParams(location.search).get("ref")||"";
+const $=id=>document.getElementById(id);
+let expiresAt=null,timerId=null,pollId=null;
+async function rpc(fn,body){const r=await fetch(SB+fn,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY,"Authorization":"Bearer "+KEY},body:JSON.stringify(body)});if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}
+function showMsg(t,k){const m=$("msg");m.className="msg "+(k||"err");m.textContent=t;}
+function clearMsg(){$("msg").className="msg";}
+function startTimer(){if(!expiresAt)return;clearInterval(timerId);timerId=setInterval(()=>{const s=Math.floor((new Date(expiresAt).getTime()-Date.now())/1000);if(s<=0){$("timer").textContent="انتهت";clearInterval(timerId);return;}const m=String(Math.floor(s/60)).padStart(2,"0"),ss=String(s%60).padStart(2,"0");$("timer").textContent=m+":"+ss;},1000);}
+function paid(o){clearInterval(pollId);clearInterval(timerId);$("payCard").classList.add("hidden");$("okCard").classList.remove("hidden");$("okAmount").textContent=(o.amount||"")+" ج.م";$("okRef").textContent="رقم الطلب: "+(o.code||ref);}
+async function load(){
+ if(!ref){showMsg("اللينك ناقص رقم الطلب. ارجع للتطبيق واضغط تجديد تاني.");$("checkBtn").disabled=true;return;}
+ try{const o=await rpc("pay_order_status",{p_code:ref});
+  if(!o||o.ok===false){showMsg("مش لاقي الطلب ده. ممكن اللينك قديم — اعمل طلب جديد من التطبيق.");$("checkBtn").disabled=true;return;}
+  if(o.status==="paid"){paid(o);return;}
+  if(o.status!=="open"){showMsg("الطلب ده انتهت مدته. اعمل طلب جديد من التطبيق.");$("checkBtn").disabled=true;return;}
+  $("amount").innerHTML=o.amount+' <span>ج.م</span>';
+  $("subtitle").textContent="تفعيل اشتراك البيت"+(o.room_name?" — "+o.room_name:"");
+  $("wallet").textContent=o.line||"01069467717";
+  if(o.sender_phone)$("phone").value=o.sender_phone;
+  expiresAt=o.expires_at;startTimer();
+ }catch(e){showMsg("مش قادر أوصل للسيرفر. اتأكد من النت وجرّب تحدّث الصفحة.");}
+}
+async function check(){
+ const p=$("phone").value.replace(/\D/g,"");
+ if(p.length!==11||!p.startsWith("01")){showMsg("اكتب رقم فودافون كاش كامل (11 رقم يبدأ بـ 01).");return;}
+ clearMsg();$("checkBtn").disabled=true;$("checkBtn").innerHTML='<span class="spin"></span> بنتحقق من التحويل...';
+ showMsg("بندور على التحويل... سيب الصفحة مفتوحة.","info");
+ let tries=0;
+ const tick=async()=>{tries++;
+  try{const o=await rpc("pay_order_status",{p_code:ref});
+   if(o&&o.status==="paid"){paid(o);return;}
+   if(o&&o.status!=="open"){showMsg("الطلب انتهت مدته. اعمل طلب جديد.");stopBtn();return;}
+   if(tries>=24){showMsg("لسه مفيش تحويل مطابق. لو حوّلت خلاص، استنى دقيقة وجرّب تاني — أو كلّم الدعم.");stopBtn();return;}
+  }catch(e){}
+  pollId=setTimeout(tick,5000);};
+ tick();
+}
+function stopBtn(){clearTimeout(pollId);$("checkBtn").disabled=false;$("checkBtn").textContent="جرّب تحقق تاني";}
+$("checkBtn").addEventListener("click",check);
+$("copyBtn").addEventListener("click",()=>{navigator.clipboard.writeText($("wallet").textContent.trim());$("copyBtn").textContent="✓";setTimeout(()=>$("copyBtn").textContent="⧉",1500);});
+$("phone").addEventListener("input",e=>{e.target.value=e.target.value.replace(/\D/g,"").slice(0,11);});
+load();
+</script></body></html>
