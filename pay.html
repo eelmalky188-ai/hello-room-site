@@ -89,6 +89,9 @@ async function load(){
   $("wallet").textContent=o.line||"01069467717";
   if(o.sender_phone)$("phone").value=o.sender_phone;
   expiresAt=o.expires_at;startTimer();
+  if(o.sender_phone&&expiresAt&&new Date(expiresAt).getTime()>Date.now()){
+   setTimeout(function(){ if(!pollId) check(); },700);
+  }
  }catch(e){showMsg(e&&e.http?("السيرفر رد بخطأ ("+e.http+"). جرّب تحدّث الصفحة بعد شوية."):"مش قادر أوصل للسيرفر. اتأكد من النت وجرّب تحدّث الصفحة.");}
 }
 async function check(){
