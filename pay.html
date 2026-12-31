@@ -52,11 +52,11 @@ input:focus{outline:none;border-color:var(--blue)}
 <div class="label">رقم فودافون كاش اللي حوّلت منه</div>
 <input id="phone" inputmode="numeric" maxlength="11" placeholder="01012345678" autocomplete="tel">
 <div class="hint">نفس الرقم اللي ظهر في رسالة التحويل. من غيره مفيش مطابقة أوتوماتيك.</div>
-<button class="btn" id="checkBtn">دفعت، تحقق الآن</button>
+<button class="btn" id="checkBtn">تم الإرسال</button>
 <div class="msg" id="msg"></div>
 <div class="steps">
 <div class="step"><div class="dot">1</div><div><div class="st">حوّل المبلغ على الرقم اللي فوق</div><div class="sd">من محفظة فودافون كاش بتاعتك</div></div></div>
-<div class="step"><div class="dot">2</div><div><div class="st">اكتب رقمك واضغط تحقق</div><div class="sd">من غير سكرين شوت ومن غير انتظار</div></div></div>
+<div class="step"><div class="dot">2</div><div><div class="st">اكتب رقمك واضغط «تم الإرسال»</div><div class="sd">من غير سكرين شوت ومن غير انتظار</div></div></div>
 <div class="step"><div class="dot">3</div><div><div class="st">الاشتراك يتفعّل لوحده</div><div class="sd">في خلال ثواني من وصول التحويل</div></div></div>
 </div>
 <div class="foot">التحقق بيتم من رسالة التحويل الرسمية<br>رقمك بيستخدم لمطابقة التحويل، وبيظهر لصاحب الخدمة بس</div>
@@ -105,17 +105,17 @@ async function check(){
    if(o&&o.status!=="open"){showMsg("الطلب انتهت مدته. اعمل طلب جديد من التطبيق.");stopBtn();return;}
   }catch(e){}
   if(mins>=30){
-   showMsg("الطلب لسه مستني تأكيد. التحويل بيتراجع يدوي — ابعت صورة التحويل على واتساب "+WA+" مع كود الطلب "+ref+" والاشتراك هيتفعل يدوي.","err");
+   showMsg("الطلب لسه مستني التأكيد. لو التحويل وصلك ومحصلش تفعيل تلقائي، هنراجعه من عندنا — مش محتاج تبعت أي حاجة. رقم الطلب "+ref+".","info");
    stopBtn();return;
   }
   if(mins>=5){
-   showMsg("التحقق بياخد وقت أطول من المعتاد. سيب الصفحة مفتوحة، أو ابعت صورة التحويل على واتساب "+WA+" مع كود الطلب "+ref+" والاشتراك هيتفعل يدوي.","info");
+   showMsg("بندور على التحويل — سيب الصفحة مفتوحة. لو اتأخر شوية هنراجعه من عندنا، ومش محتاج تبعت أي حاجة.","info");
   }
   pollId=setTimeout(tick, mins>=5?15000:5000);
  };
  tick();
 }
-function stopBtn(){clearTimeout(pollId);$("checkBtn").disabled=false;$("checkBtn").textContent="جرّب تحقق تاني";}
+function stopBtn(){clearTimeout(pollId);$("checkBtn").disabled=false;$("checkBtn").textContent="تحقق تاني";}
 $("checkBtn").addEventListener("click",check);
 $("copyBtn").addEventListener("click",()=>{navigator.clipboard.writeText($("wallet").textContent.trim());$("copyBtn").textContent="✓";setTimeout(()=>$("copyBtn").textContent="⧉",1500);});
 $("phone").addEventListener("input",e=>{e.target.value=e.target.value.replace(/\D/g,"").slice(0,11);});
