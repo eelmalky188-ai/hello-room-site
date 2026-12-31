@@ -94,17 +94,25 @@ async function load(){
 async function check(){
  const p=$("phone").value.replace(/\D/g,"");
  if(p.length!==11||!p.startsWith("01")){showMsg("اكتب رقم فودافون كاش كامل (11 رقم يبدأ بـ 01).");return;}
- clearMsg();$("checkBtn").disabled=true;$("checkBtn").innerHTML='<span class="spin"></span> بنتحقق من التحويل...';
+ clearMsg();$("checkBtn").disabled=true;$("checkBtn").innerHTML=' بنتحقق من التحويل...';
  try{await rpc("pay_order_attach_phone",{p_code:ref,p_phone:p});}catch(e){}
  showMsg("بندور على التحويل... سيب الصفحة مفتوحة.","info");
- let tries=0;
- const tick=async()=>{tries++;
+ const started=Date.now(), WA="01069467717";
+ const tick=async()=>{
+  const mins=(Date.now()-started)/60000;
   try{const o=await rpc("pay_order_status",{p_code:ref});
    if(o&&o.status==="paid"){paid(o);return;}
-   if(o&&o.status!=="open"){showMsg("الطلب انتهت مدته. اعمل طلب جديد.");stopBtn();return;}
-   if(tries>=24){showMsg("لسه مفيش تحويل مطابق. لو حوّلت خلاص، استنى دقيقة وجرّب تاني — أو كلّم الدعم.");stopBtn();return;}
+   if(o&&o.status!=="open"){showMsg("الطلب انتهت مدته. اعمل طلب جديد من التطبيق.");stopBtn();return;}
   }catch(e){}
-  pollId=setTimeout(tick,5000);};
+  if(mins>=30){
+   showMsg("الطلب لسه مستني تأكيد. التحويل بيتراجع يدوي — ابعت صورة التحويل على واتساب "+WA+" مع كود الطلب "+ref+" والاشتراك هيتفعل يدوي.","err");
+   stopBtn();return;
+  }
+  if(mins>=5){
+   showMsg("التحقق بياخد وقت أطول من المعتاد. سيب الصفحة مفتوحة، أو ابعت صورة التحويل على واتساب "+WA+" مع كود الطلب "+ref+" والاشتراك هيتفعل يدوي.","info");
+  }
+  pollId=setTimeout(tick, mins>=5?15000:5000);
+ };
  tick();
 }
 function stopBtn(){clearTimeout(pollId);$("checkBtn").disabled=false;$("checkBtn").textContent="جرّب تحقق تاني";}
