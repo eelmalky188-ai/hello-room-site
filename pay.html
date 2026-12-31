@@ -59,7 +59,7 @@ input:focus{outline:none;border-color:var(--blue)}
 <div class="step"><div class="dot">2</div><div><div class="st">اكتب رقمك واضغط تحقق</div><div class="sd">من غير سكرين شوت ومن غير انتظار</div></div></div>
 <div class="step"><div class="dot">3</div><div><div class="st">الاشتراك يتفعّل لوحده</div><div class="sd">في خلال ثواني من وصول التحويل</div></div></div>
 </div>
-<div class="foot">التحقق بيتم من رسالة التحويل الرسمية<br>رقمك ما بيتحفظش وما بيتعرضش لحد</div>
+<div class="foot">التحقق بيتم من رسالة التحويل الرسمية<br>رقمك بيستخدم لمطابقة التحويل، وبيظهر لصاحب الخدمة بس</div>
 </div>
 <div class="card ok-hero hidden" id="okCard">
 <div class="ok-circle">✓</div><div class="ok-title">تم استلام الدفع</div>
@@ -73,7 +73,7 @@ const KEY="sb_publishable_BJr8H37bZc4XpYun1rZfxw_Micf-D0M";
 const ref=new URLSearchParams(location.search).get("ref")||"";
 const $=id=>document.getElementById(id);
 let expiresAt=null,timerId=null,pollId=null;
-async function rpc(fn,body){const r=await fetch(SB+fn,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY,"Authorization":"Bearer "+KEY},body:JSON.stringify(body)});if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}
+async function rpc(fn,body){const r=await fetch(SB+fn,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY,"Authorization":"Bearer "+KEY},body:JSON.stringify(body)});if(!r.ok){var e=new Error("HTTP "+r.status);e.http=r.status;throw e;}return r.json();}
 function showMsg(t,k){const m=$("msg");m.className="msg "+(k||"err");m.textContent=t;}
 function clearMsg(){$("msg").className="msg";}
 function startTimer(){if(!expiresAt)return;clearInterval(timerId);timerId=setInterval(()=>{const s=Math.floor((new Date(expiresAt).getTime()-Date.now())/1000);if(s<=0){$("timer").textContent="انتهت";clearInterval(timerId);return;}const m=String(Math.floor(s/60)).padStart(2,"0"),ss=String(s%60).padStart(2,"0");$("timer").textContent=m+":"+ss;},1000);}
@@ -89,7 +89,7 @@ async function load(){
   $("wallet").textContent=o.line||"01069467717";
   if(o.sender_phone)$("phone").value=o.sender_phone;
   expiresAt=o.expires_at;startTimer();
- }catch(e){showMsg("مش قادر أوصل للسيرفر. اتأكد من النت وجرّب تحدّث الصفحة.");}
+ }catch(e){showMsg(e&&e.http?("السيرفر رد بخطأ ("+e.http+"). جرّب تحدّث الصفحة بعد شوية."):"مش قادر أوصل للسيرفر. اتأكد من النت وجرّب تحدّث الصفحة.");}
 }
 async function check(){
  const p=$("phone").value.replace(/\D/g,"");
