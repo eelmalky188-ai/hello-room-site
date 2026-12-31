@@ -96,5 +96,53 @@ footer a{color:var(--blue);text-decoration:none;font-weight:700}
   }).catch(function(){});
 })();
 </script>
+<div class="card" id="buyCard" style="margin-top:16px">
+  <h3 style="margin-bottom:10px">اشترك دلوقتي</h3>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+    <input id="buyCode" placeholder="كود البيت HR-XXXX" style="padding:9px;border:1px solid #d5dbe5;border-radius:8px;direction:ltr;text-align:center;font-family:monospace">
+    <select id="buyMonths" style="padding:9px;border:1px solid #d5dbe5;border-radius:8px">
+      <option value="1">شهر</option><option value="3">3 شهور</option><option value="6">6 شهور</option><option value="12">سنة</option>
+    </select>
+  </div>
+  <div id="buyMsg" style="margin-top:8px;font-size:13px;color:#b45309"></div>
+  <p style="font-size:13px;color:#64748b;margin-top:8px">اختار الباقة من الجدول فوق واضغط «اشترك» — هتروح على صفحة الدفع بالسعر الصح، وبعد التحويل تدوس «تم الإرسال» والاشتراك يتفعّل لوحده.</p>
+</div>
+<script>
+(function(){
+  var SB='https://odevgisxngsbmmaekxgt.supabase.co/rest/v1/rpc/';
+  var KEY='sb_publishable_BJr8H37bZc4XpYun1rZfxw_Micf-D0M';
+  var IDX={basic:0,family:1,pro:2};
+  var qs=new URLSearchParams(location.search);
+  var codeIn=document.getElementById('buyCode');
+  if(qs.get('code')) codeIn.value=qs.get('code');
+  function msg(t){var m=document.getElementById('buyMsg'); if(m) m.textContent=t||'';}
+  function buy(plan){
+    var code=(codeIn.value||'').trim().toUpperCase();
+    if(!code){msg('اكتب كود البيت الأول (زي HR-1234).');codeIn.focus();return;}
+    var months=Number((document.getElementById('buyMonths')||{}).value||1);
+    msg('بنجهز الطلب...');
+    fetch(SB+'pay_order_create_public',{method:'POST',headers:{'Content-Type':'application/json','apikey':KEY,'Authorization':'Bearer '+KEY},body:JSON.stringify({p_room_code:code,p_plan:(IDX[plan]||0),p_months:months})})
+      .then(function(r){return r.json();})
+      .then(function(o){
+        if(o&&o.ok&&o.pay_url){location.href=o.pay_url;return;}
+        msg((o&&o.message_ar)||'مش قادر أعمل الطلب دلوقتي. جرّب تاني.');
+      }).catch(function(){msg('مش قادر أوصل للسيرفر. جرّب تاني.');});
+  }
+  var trs=document.querySelectorAll('tr[data-plan]');
+  for(var i=0;i<trs.length;i++){
+    (function(tr){
+      var plan=tr.getAttribute('data-plan');
+      var td=document.createElement('td');
+      var b=document.createElement('button');
+      b.textContent='اشترك';
+      b.style.cssText='cursor:pointer;background:#1b4bd8;color:#fff;border:0;padding:7px 14px;border-radius:8px;font-size:13px;font-family:inherit';
+      b.onclick=function(){buy(plan);};
+      td.appendChild(b); tr.appendChild(td);
+    })(trs[i]);
+  }
+  var th=document.querySelector('table thead tr');
+  if(th){var t=document.createElement('th');th.appendChild(t);}
+})();
+</script>
 </body>
 </html>
