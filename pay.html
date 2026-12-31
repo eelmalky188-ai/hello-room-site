@@ -89,7 +89,9 @@ async function load(){
   $("wallet").textContent=o.line||"01069467717";
   if(o.sender_phone)$("phone").value=o.sender_phone;
   expiresAt=o.expires_at;startTimer();
-  if(o.sender_phone&&expiresAt&&new Date(expiresAt).getTime()>Date.now()){
+  if(!$("phone").value&&o.sender_phone){ $("phone").value=o.sender_phone; }
+  if(!$("phone").value){ try{ var sv=localStorage.getItem("pay_phone_"+ref); if(sv) $("phone").value=sv; }catch(e){} }
+  if($("phone").value&&expiresAt&&new Date(expiresAt).getTime()>Date.now()){
    setTimeout(function(){ if(!pollId) check(); },700);
   }
  }catch(e){showMsg(e&&e.http?("السيرفر رد بخطأ ("+e.http+"). جرّب تحدّث الصفحة بعد شوية."):"مش قادر أوصل للسيرفر. اتأكد من النت وجرّب تحدّث الصفحة.");}
@@ -98,7 +100,7 @@ async function check(){
  const p=$("phone").value.replace(/\D/g,"");
  if(p.length!==11||!p.startsWith("01")){showMsg("اكتب رقم فودافون كاش كامل (11 رقم يبدأ بـ 01).");return;}
  clearMsg();$("checkBtn").disabled=true;$("checkBtn").innerHTML=' بنتحقق من التحويل...';
- try{await rpc("pay_order_attach_phone",{p_code:ref,p_phone:p});}catch(e){}
+ try{await rpc("pay_order_attach_phone",{p_code:ref,p_phone:p}); try{localStorage.setItem("pay_phone_"+ref,p);}catch(e){} }catch(e){}
  showMsg("بندور على التحويل... سيب الصفحة مفتوحة.","info");
  const started=Date.now(), WA="01069467717";
  const tick=async()=>{
